@@ -1,0 +1,198 @@
+body {
+    overflow-x: hidden;
+}
+
+.home {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100%;
+    padding: 0 24px 28px;
+}
+
+.hero {
+    margin-top: clamp(80px, 22vh, 220px);
+    text-align: center;
+}
+
+.title {
+    margin: 0;
+    font-size: clamp(3rem, 7.6vw, 6.2rem);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    color: var(--title);
+    user-select: none;
+    display: inline-block;
+    transition: scale 0.35s var(--ease);
+}
+
+.title:hover {
+    scale: 1.07;
+}
+
+.message {
+    display: block;
+    margin: 4px auto 0;
+    padding: 2px 12px;
+    background: none;
+    border: 0;
+    border-radius: var(--radius-bar);
+    color: var(--soft);
+    font-size: clamp(1.1rem, 2vw, 1.6rem);
+    user-select: none;
+    transition: scale 0.3s var(--ease);
+}
+
+.message:hover {
+    scale: 1.12;
+}
+
+.message:active {
+    scale: 1.04;
+}
+
+.message.swap {
+    animation: page-in 0.3s var(--ease);
+}
+
+.home-search {
+    z-index: 60; /* its dropdowns open over the dock */
+    width: min(700px, 100%);
+    height: 62px;
+    margin-top: 28px;
+    padding: 0 24px;
+    gap: 16px;
+    font-size: 1.25rem;
+}
+
+.home-search .engine-button .engine-logo {
+    width: 36px;
+    height: 36px;
+}
+
+.home-search .divider {
+    position: relative;
+    z-index: 30;
+    flex: none;
+    width: 1px;
+    height: 28px;
+    background: var(--line);
+}
+
+.dock {
+    position: relative;
+    z-index: 50; /* above the ads and everything else on the page, so a tooltip is never covered */
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    max-width: 700px;
+    margin-top: 40px;
+}
+
+.dock button {
+    display: grid;
+    place-items: center;
+    width: 80px;
+    height: 80px;
+    padding: 0;
+    background: color-mix(in srgb, var(--surface-2) 60%, transparent);
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    color: var(--accent);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+    transition: transform var(--motion-control) var(--motion-ease);
+}
+
+.dock button {
+    position: relative;
+}
+
+.dock button::after {
+    content: attr(data-tip);
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 50%;
+    padding: 4px 12px;
+    background: var(--surface-3);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-bar);
+    color: var(--text);
+    font-size: 0.85rem;
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0;
+    translate: -50% -4px;
+    transition: opacity var(--motion-control), translate var(--motion-control);
+}
+
+.dock button:hover::after,
+.dock button:focus-visible::after {
+    opacity: 1;
+    translate: -50% 0;
+}
+
+.dock button:hover,
+.dock button:focus-visible {
+    z-index: 2;
+}
+
+.dock button:hover {
+    transform: scale(1.12);
+}
+
+.dock svg {
+    width: 48px;
+    height: 48px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.home .ad {
+    margin-top: 36px;
+}
+
+.foot {
+    margin-top: auto;
+    padding-top: 40px;
+    color: var(--soft);
+    text-align: center;
+    font-size: 1rem;
+}
+
+.foot p {
+    margin: 0 0 4px;
+}
+
+/* the quote above and this footer are the same colour */
+.foot a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.foot a:hover {
+    text-decoration: underline;
+}
+
+.foot span {
+    margin: 0 18px;
+}
+
+@media (max-width: 560px) {
+    .dock button {
+        width: 64px;
+        height: 64px;
+    }
+
+    .dock svg {
+        width: 36px;
+        height: 36px;
+    }
+}

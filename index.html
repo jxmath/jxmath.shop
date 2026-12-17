@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>jaxsons math | practice problems</title>
+<meta name="description" content="Free math practice: arithmetic, fractions, percents, equations, geometry and graphing.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#11131c">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="decoy.css">
+</head>
+<body>
+<header><strong>jaxsons math</strong><span id="score">0 right, streak 0</span></header>
+<main>
+<nav id="topics" aria-label="topics"></nav>
+<section class="card">
+<h1 id="topic">arithmetic</h1>
+<p id="question" aria-live="polite">loading...</p>
+<form id="form">
+<input id="answer" autocomplete="off" inputmode="decimal" placeholder="your answer" aria-label="your answer">
+<button>check</button>
+</form>
+<p id="feedback" role="status"></p>
+<p class="row"><button type="button" id="hint">hint</button><button type="button" id="skip">skip</button></p>
+</section>
+<section class="card">
+<h2>graph a line or curve</h2>
+<form id="plot"><label>y = <input id="fn" value="x^2 - 4" autocomplete="off" spellcheck="false"></label><button>graph</button></form>
+<canvas id="graph" width="640" height="360" aria-label="graph"></canvas>
+<p id="graph-note" role="status">use x, numbers, + - * / ^ and parentheses</p>
+</section>
+<section class="card">
+<h2>formulas</h2>
+<dl>
+<dt>area of a circle</dt><dd>&pi;r&sup2;</dd>
+<dt>area of a triangle</dt><dd>&frac12;bh</dd>
+<dt>slope</dt><dd>(y&#8322; - y&#8321;) / (x&#8322; - x&#8321;)</dd>
+<dt>line</dt><dd>y = mx + b</dd>
+<dt>pythagorean theorem</dt><dd>a&sup2; + b&sup2; = c&sup2;</dd>
+<dt>quadratic formula</dt><dd>(-b &plusmn; &radic;(b&sup2; - 4ac)) / 2a</dd>
+</dl>
+</section>
+</main>
+<script src="decoy.js"></script>
+</body>
+</html>

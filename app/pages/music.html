@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>music</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script src="../js/boot.js"></script>
+    <script src="../env.js"></script>
+    <link rel="stylesheet" href="../css/tokens.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/ui.css">
+    <link rel="stylesheet" href="../css/pages/music.css">
+</head>
+
+<body>
+    <main class="music">
+        <aside class="ad" data-ad="music-top"></aside>
+        <div class="pills" id="views" role="tablist"></div>
+        <label class="search-bar page-search">
+            <svg class="icon"><use href="../images/icons.svg#search"/></svg>
+            <input type="text" id="search" placeholder="search songs, artists and playlists" autocomplete="off" spellcheck="false" aria-label="search music">
+        </label>
+        <section class="preview" id="preview" aria-label="lyrics preview" hidden>
+            <header><h2>lyrics</h2><button type="button" class="btn" id="preview-open">show all</button></header>
+            <div class="window"><ol id="preview-lines"></ol></div>
+        </section>
+        <div id="body"></div>
+        <aside class="ad" data-ad="music-bottom"></aside>
+    </main>
+
+    <div class="playbar" id="playbar" hidden>
+        <div class="now">
+            <span class="art" id="now-art"></span>
+            <span class="names"><strong id="now-title"></strong><span id="now-artist"></span></span>
+        </div>
+        <div class="middle">
+            <div class="controls" id="controls"></div>
+            <div class="timeline"><span id="elapsed">0:00</span><input type="range" id="seek" min="0" max="1000" value="0" aria-label="seek"><span id="length">0:00</span></div>
+        </div>
+        <div class="extra">
+            <button type="button" class="round" id="like" aria-label="like"><svg class="icon"><use href="../images/icons.svg#heart"/></svg></button>
+            <button type="button" class="btn" id="lyrics-open">lyrics</button>
+            <button type="button" class="btn" id="queue-open">queue</button>
+            <button type="button" class="round" id="mute" aria-label="mute"><svg class="icon"><use href="../images/icons.svg#volume"/></svg></button>
+            <input type="range" id="volume" min="0" max="1" step="0.01" aria-label="volume">
+        </div>
+    </div>
+
+    <input type="file" id="files" accept="audio/*" multiple hidden>
+    <script type="module" src="../js/pages/music.js"></script>
+</body>
+
+</html>

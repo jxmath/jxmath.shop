@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>extensions</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script src="../js/boot.js"></script>
+    <script src="../env.js"></script>
+    <link rel="stylesheet" href="../css/tokens.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/ui.css">
+    <link rel="stylesheet" href="../css/pages/extensions.css">
+</head>
+
+<body>
+    <main class="extensions">
+        <aside class="ad" data-ad="extensions-top"></aside>
+        <div class="pills" id="views" role="tablist"></div>
+        <label class="search-bar page-search">
+            <svg class="icon"><use href="../images/icons.svg#search"/></svg>
+            <input type="text" id="search" placeholder="search the store" autocomplete="off" spellcheck="false" aria-label="search extensions">
+            <select class="bar-extra" id="sort" aria-label="sort by"></select>
+        </label>
+        <div class="pills small" id="sites" aria-label="made for"></div>
+        <div class="status" id="status" role="status"></div>
+        <div class="cards" id="cards"></div>
+        <button class="btn" id="more" hidden>load more</button>
+        <aside class="ad" data-ad="extensions-bottom"></aside>
+    </main>
+    <script type="module" src="../js/pages/extensions.js"></script>
+</body>
+
+</html>
